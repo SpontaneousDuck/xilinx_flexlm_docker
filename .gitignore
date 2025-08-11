@@ -1,0 +1,8 @@
+# Ignore FlexLM zip files
+*.zip
+
+# Ignore license files
+*.lic
+
+# Ignore log files
+*.log

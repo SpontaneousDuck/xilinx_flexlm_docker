@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  flexlm:
+    image: spontaneousduck/flexlm
+    container_name: flexlm
+    ports:
+      - "27000:27000"
+      - "33199:33199"
+    volumes:
+      - ./xilinx_xup.lic:/home/xilinx_xup.lic:ro
+      - ./linux__flexm_v11.17.2.0.zip:/home/linux__flexm_v11.17.2.0.zip:ro
+    environment:
+      - LM_LICENSE_FILE=/home/xilinx_xup.lic
+    restart: unless-stopped
