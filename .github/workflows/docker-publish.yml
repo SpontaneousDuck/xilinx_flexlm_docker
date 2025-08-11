@@ -27,7 +27,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/flexlm:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/xilinx_flexlm:latest
           # Optionally add more tags, e.g. for versioning
 
       - name: Logout from DockerHub
