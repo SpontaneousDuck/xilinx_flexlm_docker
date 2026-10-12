@@ -1,0 +1,14 @@
+# Example deployment. Put the license (*.lic) and the FlexLM zip from AMD's download center next to this
+# file, copy .env.example to .env and set LICENSE_MAC / LICENSE_HOST from the license's SERVER line.
+services:
+  flexlm:
+    image: ghcr.io/spontaneousduck/xilinx_flexlm:latest
+    container_name: flexlm
+    restart: unless-stopped
+    hostname: ${LICENSE_HOST:?set LICENSE_HOST in .env}
+    mac_address: ${LICENSE_MAC:?set LICENSE_MAC in .env}   # FlexLM checks the license's host ID against this
+    ports:
+      - "2100:2100"   # lmgrd (SERVER line)
+      - "2101:2101"   # xilinxd (VENDOR line Port=)
+    volumes:
+      - .:/flexlm:ro

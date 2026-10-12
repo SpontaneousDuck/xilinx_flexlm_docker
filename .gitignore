@@ -6,3 +6,6 @@
 
 # Ignore log files
 *.log
+
+# Local settings (the license host ID)
+.env
